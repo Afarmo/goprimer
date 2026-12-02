@@ -43,34 +43,10 @@ func Reverse32(x uint32) uint32 {
 }
 
 func ReverseBytes32(x uint32) (res uint32) {
-	for i := 1; i <= 4; i++ {
-		res <<= 8
-		res = (x & 0b11111111) | res
-		x >>= 8
-	}
-
-	return res
-}
-
-func ReverseBytes32v2(x uint32) (res uint32) {
-	res = (x & 0x000000FF) << 24
-	res = ((x>>8)&0x000000FF)<<16 | res
-	res = ((x>>16)&0x000000FF)<<8 | res
-	res = ((x >> 24) & 0x000000FF) | res
-
-	return res
-}
-
-func ReverseBytes32v3(x uint32) (res uint32) {
 	res = (x & 0x000000FF) << 24
 	res = (x&0x0000FF00)<<8 | res
 	res = (x&0x00FF0000)>>8 | res
 	res = (x&0xFF000000)>>24 | res
-
-	// res += (x & 0x000000FF) << 24
-	// res += (x & 0x0000FF00) << 8
-	// res += (x & 0x00FF0000) >> 8
-	// res += (x & 0xFF000000) >> 24
 
 	return res
 }
