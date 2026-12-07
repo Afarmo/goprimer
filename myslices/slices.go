@@ -31,7 +31,7 @@ func IntsInsert(s []int, i int, v []int) ([]int, bool) {
 		return nil, false
 	}
 
-	if len(v) == 0 || s == nil {
+	if len(v) == 0 {
 		return s, true
 	}
 

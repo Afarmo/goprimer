@@ -91,6 +91,7 @@ func TestIntsInsert(t *testing.T) {
 		{"Insert Negative Values", []int{0, 1, 2, 4, 5}, 3, []int{-10, -20, 30}, []int{0, 1, 2, -10, -20, 30, 4, 5}, true},
 		{"Insert Into Empty Slices", []int{}, 0, []int{100, 200, 300}, []int{100, 200, 300}, true},
 		{"Insert Nil", []int{0, 1, 2, 4, 5}, 0, nil, []int{0, 1, 2, 4, 5}, true},
+		{"Insert Into Nil Slice", nil, 0, []int{1, 2, 4}, []int{1, 2, 4}, true},
 	}
 
 	for _, tt := range tests {
