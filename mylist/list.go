@@ -8,6 +8,10 @@ type Element struct {
 }
 
 func (e *Element) Next() *Element {
+	if ele := e.next; e.list != nil && ele != &e.list.root {
+		return ele
+	}
+
 	return e.next
 }
 
